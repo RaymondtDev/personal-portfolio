@@ -39,7 +39,7 @@ export const projects = [
   {
     name: 'Electrical Solutions',
     category: 'Electrician website',
-    file: '/electrical.webp',
+    file: '/screenshots/project2-thumbnail.png',
     alt: 'Electrical Solutions homepage with an electrician working on a wall socket',
     description: 'A business website for an electrician serving homes and businesses. Visitors can browse services and get in touch by phone, email or WhatsApp directly from the homepage.',
     repository: 'electrician-website-demo',
