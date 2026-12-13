@@ -12,11 +12,11 @@
     "format": "prettier --write --experimental-cli src/"
   },
   "dependencies": {
-    "@vueuse/core": "^14.3.0",
-    "axios": "^1.18.1",
-    "gsap": "^3.15.0",
-    "vue": "^3.5.38",
-    "vue-router": "^5.1.0"
+    "@fontsource-variable/dm-sans": "^5.2.0",
+    "@fontsource-variable/space-grotesk": "^5.2.0",
+    "lucide-vue-next": "^0.562.0",
+    "simple-icons": "^16.0.0",
+    "vue": "^3.5.38"
   },
   "devDependencies": {
     "@tsconfig/node24": "^24.0.4",

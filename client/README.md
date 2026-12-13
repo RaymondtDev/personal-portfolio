@@ -1,42 +1,17 @@
-# client
+# RaymondtDev
 
-This template should help get you started developing with Vue 3 in Vite.
+A Vue 3 and TypeScript portfolio built with Vite. The production output is a static website.
 
-## Recommended IDE Setup
+## Development
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+Run the following commands from the `client` directory with Node.js 22.18+ (22.x) or 24.12+. Run `npm ci` and `npm run dev` to start the development server.
 
-## Recommended Browser Setup
+Run `npm run build` to type-check and bundle the site. Run `npm run preview` to check the production build locally. For Vercel, choose Vite, use `npm run build` and set the output directory to `dist`.
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+## Content
 
-## Type Support for `.vue` Imports in TS
+Edit `src/content.ts` to change project links, pricing, technologies and contact information. The homepage, biography, navigation and package presentation live in `src/App.vue`. The project gallery and contact form have separate Vue components under `src/components`. Images are in `public/`.
 
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
+## Enquiries
 
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
-
-```sh
-npm install
-```
-
-### Compile and Hot-Reload for Development
-
-```sh
-npm run dev
-```
-
-### Type-Check, Compile and Minify for Production
-
-```sh
-npm run build
-```
+The original mail API currently permits browser submissions from `https://personal-portfolio-omega-dun-98.vercel.app`. The form uses that API when served from this origin. On other origins it prepares a draft for the visitor to send through email or WhatsApp. No message is sent just by opening a draft. To use direct email delivery on another deployment, enable the new origin in the API’s CORS settings and update the origin check in `src/components/Contact.vue`.
