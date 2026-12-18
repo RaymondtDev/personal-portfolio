@@ -7,7 +7,7 @@ import { profile } from '../content'
 
 const form = reactive({ name: '', email: '', phone: '', message: '' })
 const service = ref('')
-const originalSite = location.origin === 'https://raymondtdev.co.za'
+const originalSite = location.origin === 'https://www.raymondtdev.co.za'
 const status = ref('')
 const copied = ref(false)
 const busy = ref(false)
