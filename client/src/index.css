@@ -709,6 +709,14 @@ dialog::backdrop {
   color: var(--text)
 }
 
+.price-note p + p {
+  margin-top: .55rem
+}
+
+.price-note strong {
+  color: var(--ink)
+}
+
 #contact {
   background: #f4f3ee
 }

@@ -7,8 +7,9 @@
     "dev": "vite",
     "build": "run-p type-check \"build-only {@}\" --",
     "preview": "vite preview",
-    "build-only": "vite build",
+    "build-only": "vite build && vite build --ssr src/entry-server.ts --outDir dist-ssr && node scripts/prerender.mjs",
     "type-check": "vue-tsc --build",
+    "test:seo": "node --test scripts/seo.test.mjs",
     "format": "prettier --write --experimental-cli src/"
   },
   "dependencies": {

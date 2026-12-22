@@ -24,21 +24,23 @@ async function show(project: Project) {
     </div>
     <div class="grid projects">
       <article v-for="p in projects" :key="p.name">
-        <button
-          class="project"
-          type="button"
-          @click="show(p)"
-          aria-haspopup="dialog"
-          :aria-label="'View ' + p.name + ' project details'"
-        >
-          <span class="canvas" :style="{ background: p.color }">
-            <span class="browser">
-              <span class="dots" aria-hidden="true"></span>
-              <img :src="p.file" :alt="p.alt" width="1366" height="687" loading="lazy" />
+        <h3>
+          <a
+            class="project"
+            :href="p.demo || profile.github + '/' + p.repository"
+            @click.exact.prevent="show(p)"
+            aria-haspopup="dialog"
+            :aria-label="'View ' + p.name + ' project details'"
+          >
+            <span class="canvas" :style="{ background: p.color }">
+              <span class="browser">
+                <span class="dots" aria-hidden="true"></span>
+                <img :src="p.file" :alt="p.alt" width="1366" :height="p.height" loading="lazy" />
+              </span>
             </span>
-          </span>
-          <span class="project-name">{{ p.name }}<Plus :size="24" /></span>
-        </button>
+            <span class="project-name">{{ p.name }}<Plus :size="24" /></span>
+          </a>
+        </h3>
         <p>{{ p.category }}</p>
       </article>
     </div>
@@ -61,7 +63,7 @@ async function show(project: Project) {
             <X />
           </button>
         </div>
-        <img :src="selected.file" :alt="selected.alt" width="1366" height="687" />
+        <img :src="selected.file" :alt="selected.alt" width="1366" :height="selected.height" />
         <p>{{ selected.description }}</p>
         <div class="links">
           <a

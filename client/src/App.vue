@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref, nextTick } from 'vue'
 import { Check, Menu, X, MessageCircle, LayoutGrid } from 'lucide-vue-next'
-import { stack, packages } from './content'
+import { stack, packages, management } from './content'
 import Brand from './components/Brand.vue'
 import SocialLinks from './components/SocialLinks.vue'
 import SectionTitle from './components/SectionTitle.vue'
@@ -118,10 +118,10 @@ onUnmounted(() => {
           </svg>
           Hey, I’m Raymond
         </p>
-        <h1 id="headline">Full-Stack<br />Developer<span>.</span></h1>
+        <h1 id="headline">Full-Stack <br />Developer<span>.</span></h1>
         <p class="lead">
-          I build responsive websites, web apps, and intuitive dashboards for small and medium-sized
-          businesses.
+          I build websites, web apps and dashboards for businesses in KwaMhlanga and Pretoria.
+          I also work with clients remotely.
         </p>
         <div class="hero-actions">
           <a class="pill orange" href="#projects"
@@ -134,6 +134,8 @@ onUnmounted(() => {
       <img
         class="computer illustration"
         src="/terminal.webp"
+        srcset="/terminal-720.webp 720w, /terminal.webp 1402w"
+        sizes="(max-width: 752px) min(83vw, 416px), min(42vw, 572px)"
         width="1402"
         height="1122"
         fetchpriority="high"
@@ -177,7 +179,7 @@ onUnmounted(() => {
     </section>
 
     <section id="pricing" class="shell section">
-      <SectionTitle>Services &amp; pricing</SectionTitle>
+      <SectionTitle>Web development pricing</SectionTitle>
       <div class="prices grid">
         <article v-for="item in packages" :key="item.name">
           <component :is="item.icon" class="service-icon" :size="34" :stroke-width="1.75" />
@@ -201,17 +203,23 @@ onUnmounted(() => {
           </a>
         </article>
       </div>
-      <p class="price-note">
-        All packages include six months of support for minor edits and fixes. Additional website
-        pages cost R250 each.
-      </p>
+      <div class="price-note">
+        <p>
+          Every package includes six months of support for minor edits and fixes.
+          Extra website pages cost R250 each.
+        </p>
+        <p>
+          <strong>{{ management.name }}</strong> is optional with every website package
+          at <strong>R{{ management.monthlyPrice }} per month</strong>.
+        </p>
+      </div>
     </section>
     <Contact ref="contact" />
   </main>
   <footer>
     <div class="shell">
       <Brand />
-      <span>© {{ new Date().getFullYear() }} RaymondtDev</span>
+      <span data-allow-mismatch="text">© {{ new Date().getFullYear() }} RaymondtDev</span>
       <SocialLinks />
     </div>
   </footer>
