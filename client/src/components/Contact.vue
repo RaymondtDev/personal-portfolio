@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, reactive, ref } from 'vue'
+import { computed, onMounted, reactive, ref } from 'vue'
 import { Mail, Phone, Copy, Check } from 'lucide-vue-next'
 import whatsapp from 'simple-icons/icons/whatsapp.svg'
 import SectionTitle from './SectionTitle.vue'
@@ -7,7 +7,10 @@ import { profile } from '../content'
 
 const form = reactive({ name: '', email: '', phone: '', message: '' })
 const service = ref('')
-const originalSite = location.origin === 'https://www.raymondtdev.co.za'
+const originalSite = ref(true)
+onMounted(() => {
+  originalSite.value = window.location.origin === profile.origin
+})
 const status = ref('')
 const copied = ref(false)
 const busy = ref(false)
@@ -52,7 +55,7 @@ async function submit() {
     status.value = 'Finish sending your message in WhatsApp. Your draft stays here.'
     return
   }
-  if (!originalSite) {
+  if (!originalSite.value) {
     window.location.href =
       'mailto:' +
       profile.email +
@@ -93,7 +96,11 @@ async function submit() {
     <div class="shell contact-content">
       <div>
         <SectionTitle>Let’s talk</SectionTitle>
-        <p>Tell me what you’d like to build, who it’s for, and when you need it.</p>
+        <p>
+          I’m available for local projects around KwaMhlanga, Mpumalanga and Pretoria, Gauteng.
+          If you’re based elsewhere, we can work together remotely.
+        </p>
+        <p>Tell me what you’d like to build and when you need it.</p>
         <div class="contact-links">
           <div>
             <a :href="'mailto:' + profile.email"><Mail :size="21" />{{ profile.email }}</a>

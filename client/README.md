@@ -6,7 +6,13 @@ A Vue 3 and TypeScript portfolio built with Vite. The production output is a sta
 
 Run the following commands from the `client` directory with Node.js 22.18+ (22.x) or 24.12+. Run `npm ci` and `npm run dev` to start the development server.
 
-Run `npm run build` to type-check and bundle the site. Run `npm run preview` to check the production build locally. For Vercel, choose Vite, use `npm run build` and set the output directory to `dist`.
+Use `npm run build` to type-check, bundle and prerender the page. Run `npm run preview` to check the result locally. On Vercel, use the `client` root, `npm run build` command and `dist` output directory. Running `vite build` alone skips prerendering.
+
+## Search and sharing
+
+The build renders Vue into `dist/index.html` and adds JSON-LD from `src/entry-server.ts`. Visitors and crawlers can read the page before the browser runs JavaScript. Vue then attaches its event handlers to the same HTML. The `dist-ssr` directory is only used during the build.
+
+If the public domain changes, update `profile.origin` in `src/content.ts`, the canonical and social links in `index.html`, `public/robots.txt`, `public/sitemap.xml` and the server's allowed origins. Keep the starting price in the search and sharing descriptions in sync with the first website package. Run `npm run test:seo` after the build to check the published files.
 
 ## Content
 
@@ -14,4 +20,4 @@ Edit `src/content.ts` to change project links, pricing, technologies and contact
 
 ## Enquiries
 
-The original mail API currently permits browser submissions from `https://personal-portfolio-omega-dun-98.vercel.app`. The form uses that API when served from this origin. On other origins it prepares a draft for the visitor to send through email or WhatsApp. No message is sent just by opening a draft. To use direct email delivery on another deployment, enable the new origin in the API’s CORS settings and update the origin check in `src/components/Contact.vue`.
+The form sends email through the mail API on `https://www.raymondtdev.co.za`. Other deployments open drafts in the visitor's email app. WhatsApp opens a draft on every deployment. Visitors without JavaScript can still use the email, telephone and WhatsApp links.
